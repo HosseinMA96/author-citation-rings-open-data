@@ -179,3 +179,13 @@ file's hash is recorded in the runs.
   the positive control for class 3 as specified (odds ratio, CI, journal-clustered interval, informative strata). Checks
   before use: all-cause and the four first-coded classes reproduce f09 P5 exactly. Run `f20_posctrl` on the VM.
 Update (2026-11-27): the author states that he wrote the reviews referred to above as "external review" himself.
+
+## Round 9 (written 2026-11-28 UTC, before this run)
+- **P22, paired journal-risk versus rule-score screening comparison.** The displayed marginal intervals overlap at
+  the top 1,000, and f06 stored a paired comparison only for S1 versus journal risk. Using the same frozen scores,
+  primary population, labels, seeded random ties and 1,000 paired Poisson resamples as f06 A5, compute precision
+  differences (journal risk minus rule score R) at 1,000 and 10,000. Before interpreting them, reproduce the
+  marginal precision estimates/intervals for S1, journal risk and R, and the original paired S1-minus-journal-risk
+  interval. No new scores, labels or ranking rules. Report the comparison as post hoc, not a new primary test.
+  If the interval includes zero, describe the ranking advantage as a point-estimate comparison rather than
+  established superiority. Run on the F VM; retain aggregate records only and deallocate it afterwards.
