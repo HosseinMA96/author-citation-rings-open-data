@@ -7,6 +7,7 @@ results are marked. Laptop clock is 1 h behind UTC; run timestamps come from the
 | Claim | Number | Source |
 |---|---|---|
 | Graph publications / citation links | 107,030,533 / 1,962,840,983 | `graph_nodes`; C run `c6_full_20261031_02` (edges) |
+| Node count in the data set's description (Illinois Data Bank) = rows of its identifier table `open_citations_jan2024_pub_ids` (one row per record and identifier: DOI 92,530,307, PMID 26,623,070, ISBN 1,368,233, arXiv 364,313, ISSN 157,289, PMCID 6,787, JID 2,491; 96,860,083 distinct OMIDs) | 121,052,490 | Paper G run `g10_pubids_20261209_02` (`rows`; `rows_equal_description_node_count`: true) |
 | Meta records | 107,067,700 | `meta_records.rows` |
 | Biomedical publications | 31,464,435 | `biomedical_nodes` (= D5) |
 | Author positions / with ORCID | 352,057,220 / 52,206,594 (14.8%) | `author_slots`, `slots_with_orcid` |
@@ -154,9 +155,11 @@ are the check (largest difference 0.09).
 | Profiles (Table S13): R2 flagged vs others, publications; citations; h | 29 vs 10; 1,925 vs 211; 21 vs 7 (f07 P2) |
 | f03 author-level label counts before the specification (≥ 5 biomedical publications): after T0; referencing or peer review | 2,983; 806 (f03 `label_counts_orcid_n_bio_ge5`) |
 
-## Design figures (f18_design_20261126_02)
+## Design figures (flow: f18_design_20261128_01; timeline: f18_design_20261209_01)
 `fig_flow.pdf` (population flow from f03 and f06 counts), `fig_timeline.pdf` (data windows; analysis steps in order with
-UTC times from the run records, the f04 freeze log and GitHub's push record).
+UTC times from the run records, the f04 freeze log and GitHub's push record). Last post hoc run drawn:
+`f21_screenpair_20261128_02`, 28 November 06:46:07 (VM clock); the timeline of runs `_20261126_01`/`_02` stopped at f17
+(27 November 05:49:17), before f19, f20 and f21 ran.
 
 ## Post hoc round 7 (f19_informative_20261126_01; POSTHOC.md round 7)
 | Claim | Value |
@@ -173,5 +176,35 @@ UTC times from the run records, the f04 freeze log and GitHub's push record).
 ## Supplementary tables (f12_tables_20261127_01)
 `paper/content/supp_tables.tex`: Tables S1–S13 generated from f06, f07, f09, f13, f14, f15, f16, f17 (redacted), f19, f20 and Paper D `d02_rw_20261101_01` (reason counts).
 
+## Post hoc round 9: paired screening comparison (f21_screenpair_20261128_02; POSTHOC.md P22)
+Same frozen scores, primary population, outcomes, random ties and 1,000 paired Poisson resamples as f06 A5.
+The six marginal precision estimates/intervals for S1, J and R and the pre-specified S1-minus-J interval reproduce
+f06 to absolute tolerance 1e-15 before interpretation.
+
+| Comparison, percentage points | Point | 95% paired interval |
+|---|---:|---:|
+| Journal risk minus R, top 1,000 | 0.50 | -0.50 to 1.60 |
+| Journal risk minus R, top 10,000 | 0.94 | 0.65 to 1.22 |
+
+At 1,000 the interval includes zero: higher point precision for J does not establish superiority over R.
+Exact limits are -0.5015159292 to 1.60 and 0.6497517498 to 1.2202927457 percentage points. The original
+pre-specified S1-minus-J difference remains -1.40 (-2.3001996008 to -0.60).
+Run `_01` produced identical values; `_02` is cited because it also captures stdout on the VM. Both runs are retained.
+The assistant executed this targeted check, not an author-performed clean-checkout rerun of the full pipeline.
+
+Frontiers selection clarification: f17 filters by publisher, date and reason, not membership of the publisher's
+announced 122-paper list. Its 124 distinct publications must not be called a verified match with two confirmed extra
+network members. S6's re-attributed interval at three decimals is 1.565 (1.004--2.439).
+
 ## Figures (f08_fig_20261126_07)
 `fig1_forest.pdf` (f06 A2/A3 + f07 P1), `fig2_screening.pdf` (f06 A5; hybrid in its own colour), `fig3_orcid_coverage.pdf` (f03).
+
+## JASIST version (v0.30, 2026-12-07): claims added from existing records (no new analysis)
+| Claim | Value | Source |
+|---|---|---|
+| Primary S1 odds ratio, upper limit ("excludes odds ratios above 1.43") | 1.4262832580 | f06_eval_20261126_02 `results/A1_A2_A3_primary/mh/top_s1_recip_nc/hi` |
+| Typical team size ("the median of about 7.6 authors per paper") | medians 7.5-7.7 among authors outside each flagged group | f07 P2 profiles (Table S13; rows above: "5.7 vs 7.6") |
+| R1 threshold at 7.6 authors ("co-author citation must exceed 75%") | 0.35 x ln(8.6) = 0.7531 | arithmetic on the rule as coded: `100 * (n_co/n_in) / ln(1 + team) > 35` (`experiments/f05_scores/score_lib.py`, lines 107-113) |
+| Team size above which R1 cannot fire ("above about 16 authors") | e^(100/35) - 1 = 16.41, because S6 = n_co/n_in cannot exceed 1 | same rule |
+| Top 100 (pre-specified k): later-retracted authors for S4, S6, journal risk, S1, productivity | 3, 3, 2, 0, 8; only productivity's lift interval excludes 1 (26.24, 9.62-43.61) | f06 A5; Table S2 (precision x 100) |
+| Coverage figures repeated in the cover letter and the new Limitations sentence (23.8%; 4,112 of 8,769) | unchanged | rows above (f03; f17) |

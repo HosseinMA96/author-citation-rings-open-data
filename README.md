@@ -73,7 +73,8 @@ first to link scores to outcome labels (`experiments/f06_eval/runs/f06_eval_2026
 to run if the specification has changed; see `experiments/f04_spec/RESULTS_LOG.md`. No third party time-stamped the
 specification before the evaluation; GitHub's own record dates the first push to this repository at 21:24:18 UTC, after the
 evaluation. The study is pre-specified, not pre-registered. The order of all steps is drawn in
-`experiments/f18_design/runs/f18_design_20261126_02/fig_timeline.png`.
+`experiments/f18_design/runs/f18_design_20261209_01/fig_timeline.png` (the last post hoc run is `f21_screenpair_20261128_02`,
+started 06:46:07 UTC on 28 November 2026).
 
 ## Data
 All inputs are open: the parsed OpenCitations snapshot (Illinois Data Bank, doi:10.13012/B2IDB-5216575_V1), the

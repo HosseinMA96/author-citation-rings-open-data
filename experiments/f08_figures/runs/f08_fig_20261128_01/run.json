@@ -1,0 +1,29 @@
+{
+  "run_id": "f08_fig_20261128_01",
+  "script": "f08_figures.py",
+  "script_sha256": "4c9606e177c6146b6b5173c4d489287acfbba40ddd78ca08ee1bc9090969df58",
+  "common_sha256": "1dcccbafdf743ba6d8f45efffbd565900957bd0a25f6748c2622c6a15fdb9eaf",
+  "config": {
+    "f03_run": "f03_authors_20261126_01",
+    "f06_run": "f06_eval_20261126_02",
+    "f07_run": "f07_posthoc_20261126_01",
+    "f14_run": "f14_class3_20261126_01",
+    "f13_run": "f13_posthoc3_20261126_02",
+    "matplotlib": "3.11.1"
+  },
+  "host": "Hossein",
+  "python": "3.13.18",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "started_utc": "2026-11-28T05:05:44Z",
+  "results": {
+    "figures": [
+      "fig1_forest.pdf",
+      "fig1_forest.png",
+      "fig2_screening.pdf",
+      "fig2_screening.png",
+      "fig3_orcid_coverage.pdf",
+      "fig3_orcid_coverage.png"
+    ]
+  },
+  "seconds": 3.6
+}

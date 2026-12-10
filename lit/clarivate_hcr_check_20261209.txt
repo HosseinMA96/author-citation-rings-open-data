@@ -1,0 +1,17 @@
+Check of the Clarivate page cited as Pendlebury (2025), for the review pasted by the author on 2026-12-08, which could
+not find a byline or a date on the page.
+URL: https://clarivate.com/academia-government/blog/the-continuing-evolution-of-the-highly-cited-researchers-list-to-promote-fairness-accuracy-and-research-integrity/
+Fetched: 2026-12-09 (UTC) with curl and a browser user agent; HTTP 200; 342,299 bytes; SHA-256 c9636434037e0679ed23362080eeff7e834e01c44b5ca35d1d778c46cd47f60d
+The HTML was not kept (publisher's copyright). Elements found in the page body (hero section, above the article text):
+
+1. Post date, shown above the title:
+   <div class="post-date text-primary mt-lg-80">April 30, 2025</div>
+2. Author box, 2 times (desktop layout "d-none d-lg-flex" and mobile layout "d-flex d-lg-none"):
+   <p class="post-author-name text-primary">David Pendlebury</p> <p class="post-author-title">Head of Research Analysis at the Institute for Scientific Information</p>
+3. Page metadata (not displayed):
+   <meta property="article:published_time" content="2025-04-30T11:36:26+00:00" />
+   <meta property="article:modified_time" content="2025-10-07T15:02:14+00:00" />
+   JSON-LD BlogPosting author: "author":{"@id":"https://clarivate.com/academia-government/author/dpendlebury/"
+
+Conclusion: the page names David Pendlebury (Head of Research Analysis at the Institute for Scientific Information) as
+its author and dates it 30 April 2025 (modified 7 October 2025). Pendlebury and "30 April 2025" are kept.

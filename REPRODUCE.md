@@ -9,7 +9,7 @@ is released (`f17_redact_20261126_01`).
 
 ## 1. Machine and environment
 - Steps that read the citation graph need about 64 GB of RAM and 100 GB of free disk. They were run on one Azure
-  `Standard_E8s_v6` VM (8 vCPU, 64 GB, Ubuntu 24.04); total compute for all runs: 2.60 logged VM-hours in nine sessions (`vm/sessions.log`).
+  `Standard_E8s_v6` VM (8 vCPU, 64 GB, Ubuntu 24.04); total compute for all runs: 2.69 logged VM-hours in ten sessions (`vm/sessions.log`).
 - Python environment: `vm/environment_f.lock.yml` (micromamba/conda-forge; Python 3.11.18, DuckDB 1.5.6, pandas 3.1.0,
   NumPy 2.4.6, pyarrow 25.0.0, SciPy 1.17.1). Create it with `micromamba create -n d -f vm/environment_f.lock.yml`.
 - Figures run on a laptop from the run records (Matplotlib 3.11.1).
@@ -38,7 +38,7 @@ Run each from its experiment folder: `python <script> <run_id> [args]`.
 | Frozen scores | `f05_scores/f05_scores.py f05_scores_20261126_01 f03_authors_20261126_01` | 8 min |
 | Evaluation (first run to link scores to the labels; checks both hashes first) | `f06_eval/f06_eval.py f06_eval_20261126_02 f05_scores_20261126_01 1000` | 1 min |
 | Post hoc round 1 (`POSTHOC.md`) | `f07_posthoc/f07_posthoc.py f07_posthoc_20261126_01 f05_scores_20261126_01` | 8 s |
-| Figures (laptop) | `f08_figures/f08_figures.py f08_fig_20261126_07 f03_authors_20261126_01 f06_eval_20261126_02 f07_posthoc_20261126_01 f14_class3_20261126_01 f13_posthoc3_20261126_02` | 3 s |
+| Figures (laptop; latest screening legend) | `f08_figures/f08_figures.py f08_fig_20261128_02 f03_authors_20261126_01 f06_eval_20261126_02 f07_posthoc_20261126_01 f14_class3_20261126_01 f13_posthoc3_20261126_02` | 2 s |
 | Post hoc round 2 (`POSTHOC.md`): clustered intervals, finer strata, positive control, refpeer screening, top pact counts | `f09_posthoc2/f09_posthoc2.py f09_posthoc2_20261126_02 f05_scores_20261126_01 1000` | 4 min |
 | Post hoc P9, names (VM only; aggregates written) | `f10_names/f10_names.py f10_names_20261126_01 f05_scores_20261126_01` | 5 min |
 | Post hoc P10, coverage by publisher and DOI sample (VM) | `f11_coverage/f11_coverage.py f11_cov_20261126_01` | 7 min |
@@ -52,9 +52,11 @@ Run each from its experiment folder: `python <script> <run_id> [args]`.
 | Disclosure control of the f17 record (laptop; POSTHOC.md round 6 addendum) | `f17_attribution/f17_redact.py f17_redact_20261126_01 f17_attribution_20261126_01`, then the two original files are deleted from the laptop copy (`runs/f17_attribution_20261126_01/REDACTED.md`) | 1 s |
 | Post hoc round 7 (`POSTHOC.md`): informative strata and their positives for outcome class 3 as specified (VM) | `bash vm/run_round7.sh f19_informative_20261126_01` (runs `f19_informative/f19_informative.py f19_informative_20261126_01 f05_scores_20261126_01 f06_eval_20261126_02 f14_class3_20261126_01 1000`) | 11 s |
 | Post hoc round 8 (`POSTHOC.md`): positive control with outcome class 3 as specified (VM) | `bash vm/run_round8.sh f20_posctrl_20261127_01` (runs `f20_posctrl/f20_posctrl.py f20_posctrl_20261127_01 f05_scores_20261126_01 f09_posthoc2_20261126_02 1000`) | 7 s |
-| Design figures: population flow and timeline (laptop) | `f18_design/f18_design.py f18_design_20261126_02 f03_authors_20261126_01 f05_scores_20261126_01 f06_eval_20261126_02` | 1 s |
+| Design figures (laptop; latest flow layout) | `f18_design/f18_design.py f18_design_20261128_01 f03_authors_20261126_01 f05_scores_20261126_01 f06_eval_20261126_02` | 3 s |
+| Design figures with the complete list of post hoc runs (laptop; the paper's timeline; the script now ends the list at f21 and checks it against the latest VM post hoc record) | `f18_design/f18_design.py f18_design_20261209_01 f03_authors_20261126_01 f05_scores_20261126_01 f06_eval_20261126_02` | 3 s |
 | Supplementary tables (laptop) | `f12_tables/f12_tables.py f12_tables_20261127_01 f06_eval_20261126_02 f07_posthoc_20261126_01 f09_posthoc2_20261126_02 f13_posthoc3_20261126_02 f14_class3_20261126_01 f15_pubclusters_20261126_01 f16_randties_20261126_01 f17_redact_20261126_01 f19_informative_20261126_01 f20_posctrl_20261127_01` | 1 s |
-| Paper | `cd paper && python build_refs.py && tectonic -X compile main.tex`; number trace: `python trace_numbers.py` | – |
+| Paper | `cd paper && python build_refs.py && tectonic -X compile main.tex`; number trace: `python trace_numbers.py` (outside the private layout, set `D_REASON_COUNTS` to `experiments/d02_retraction_watch/runs/d02_rw_20261101_01/reason_counts.csv` in a clone of `retracted-neighbours-open-data`) | – |
+| Post hoc P22, paired precision differences (F VM; existing frozen scores) | `f21_screenpair/f21_screenpair.py f21_screenpair_20261128_02 f05_scores_20261126_01 f06_eval_20261126_02` | 11 s |
 
 ## 4. Determinism
 - The author identifier `aid` is the row number of the sorted list of distinct ORCID iDs; score tables are written sorted by
@@ -70,7 +72,8 @@ the laptop read 22:40:45Z when two servers reported 23:40:41 and 23:40:34 GMT, a
 seconds before the laptop's commit time plus one hour). An offset of almost exactly one hour points to a time-zone
 setting rather than clock drift; either way, it is the same in every check. The freeze time of the
 specification in `experiments/f04_spec/RESULTS_LOG.md` is given in true UTC (18:43:04Z; the laptop wrote 17:43:04Z), and
-the order of the score and evaluation runs rests on the VM clock alone (18:43:21Z and 18:54:42Z). The first commit of the
+the order of the score and evaluation runs rests on the VM clock alone (start times 18:43:21Z and 18:54:42Z,
+not completion times; scoring took 473 seconds). The first commit of the
 public repository, stamped 20:24 UTC, was therefore made at about 21:24 UTC, after the VM runs of 21:08–21:11 UTC that it
 contains. GitHub's own record agrees: its repository activity API (`gh api repos/HosseinMA96/author-citation-rings-open-data/activity`)
 lists the first push (branch creation with commit `f010080`) at 21:24:18Z, server time. The empty repository had been
@@ -83,7 +86,7 @@ created at 19:52:50Z (`created_at`). The paper's timeline figure (run `f18_desig
 | `f03_test_20261126_02` | Test mode (100 Meta files), SQL check |
 | `f05_test_20261126_01` | 1% of authors, under a pre-freeze SPEC draft; no labels |
 | `f06_eval_20261126_01` | Failed at the stratum keys (pandas nullable column); only population counts had been logged |
-| `f08_fig_20261126_01`–`_05` | Layout iterations (same values), `_04` with outcome class 3 as first coded, `_05` with row-order ties in the post hoc squares; the paper uses `_07` |
+| `f08_fig_20261126_01`–`_05` | Layout iterations (same values), `_04` with outcome class 3 as first coded, `_05` with row-order ties in the post hoc squares; the latest screening figure is `f08_fig_20261128_01` |
 | `f11_crossref_20261126_01` | Same results as `_02` (byte-identical); the script then held a contact address, now read from the environment |
 | `f09_posthoc2_20261126_01` | Failed before any estimate: pandas 3 kept missing journal ids as NaN, so sorting journal keys failed |
 | `f12_tables_20261126_01`–`_05` | Layout iterations, a local absolute path in the config of `_01`–`_03` (those three are not in the public repository), and the completeness fix of `_05` (Table S7 and the full A5 intervals added; existing values unchanged), `_06`–`_08` (Tables S8–S9 and tie notes added after the second review; layout) `_09` (class 3 as first coded), `_10` (row-order adjusted strata) and `_11`–`_12` (captions and layout); the paper uses `_14` |
@@ -92,8 +95,20 @@ created at 19:52:50Z (`created_at`). The paper's timeline figure (run `f18_desig
 | `f12_tables_20261126_14`–`_18` | `_14` without Tables S12–S13; `_15`–`_16` layout iterations of S12 (column widths, short labels); `_17` with class 3 as first coded in S12(b); `_18` with class 3 as first coded in the positive-control row of S7; the paper uses `f12_tables_20261127_01` |
 | `f08_fig_20261126_06` | As `_07` except that the hybrid ranking (S1 + journal risk) had the colour of the citation signals in Fig. 5 |
 | `f18_design_20261126_01` | As `_02` except the timeline label "first to read the outcome labels" (f03 had already counted labels per author) |
+| `f18_design_20261126_02`, `f18_design_20261128_01` | Timeline ends at f17 (27 November 05:49:17) as the last post hoc run; f19, f20 and f21 ran later. Superseded for the timeline by `f18_design_20261209_01` (`_20261128_01` is still cited for the flow) |
+| `f06_eval_20261128_01` | Assistant-executed submission check of the unchanged historical evaluation, using frozen scores and 1,000 resamples (75.5 s). All 13 result groups match the original run exactly; both CSVs are byte-identical. Table 1 checked against these results and existing f09 journal-clustered intervals. Not a full pipeline rerun; historical class-3 coding retained for reproduction, not substituted for corrected f14/f19/f20 results. |
 
 ## 6. Large intermediate data
+The latest figure runs change labels/layout only. `paper/figures/fig2_screening.pdf` uses `f08_fig_20261128_02`;
+`fig_flow.pdf` uses `f18_design_20261128_01`. The forest/coverage figures remain from `f08_fig_20261126_07`, and the
+timeline comes from `f18_design_20261209_01`, whose last post hoc run is f21 (28 November 06:46:07). All numerical
+inputs are unchanged.
+
 Per-author tables (`orcid_slots.parquet`, `paper_auth.parquet`, `aid_map.parquet`, `bio.parquet`, frozen
-`scores.parquet`) stay on the VM disk (`~/f/data/work/`) and are archived with the disk snapshot when the project ends.
-They are never published: they identify individual researchers.
+`scores.parquet`) stay on the private VM disk (`~/f/data/work/`). These derived identity, link and score tables are
+private personal data, even though their source metadata are public. They are never published and are excluded from
+the anonymous review archive and repository pushes.
+On 28 November 2026 the author superseded the earlier indefinite-retention instruction: delete these tables by
+**30 November 2027**, including any snapshot or backup copies. No snapshot is assumed to exist. VM deallocation
+does not delete its disk; the deletion inventory must also cover copies outside the VM resource group.
+Public source data, code and aggregate records may be retained.

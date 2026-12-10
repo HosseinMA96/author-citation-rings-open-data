@@ -178,7 +178,12 @@ file's hash is recorded in the runs.
   while every other row of the table uses the class as specified. Recompute, with the code and bootstrap seeds of f09:
   the positive control for class 3 as specified (odds ratio, CI, journal-clustered interval, informative strata). Checks
   before use: all-cause and the four first-coded classes reproduce f09 P5 exactly. Run `f20_posctrl` on the VM.
-Update (2026-11-27): the author states that he wrote the reviews referred to above as "external review" himself.
+Note on the reviews (first written 2026-11-27; corrected 2026-12-09 to match the article): the reviews referred to above
+as "external review" were reviews of the drafts by the author, including reviews assisted by the Claude app (Anthropic)
+with Claude Opus 5.5, as the article's declaration of generative AI use states. None was an independent human peer
+review. As first written, this note said only that the author wrote these reviews himself. A clarification of
+2026-11-28 added the Claude app. Historical headings are unchanged. Each post hoc run records the SHA-256 of this file
+as it stood when the run started, so the hashes in earlier run records match earlier versions of this file.
 
 ## Round 9 (written 2026-11-28 UTC, before this run)
 - **P22, paired journal-risk versus rule-score screening comparison.** The displayed marginal intervals overlap at

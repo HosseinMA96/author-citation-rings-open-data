@@ -114,7 +114,7 @@ returned 403 to scripts (DataCite used instead).
 | Lipsitch, Tchetgen Tchetgen & Cohen (2010), *Negative Controls: A Tool for Detecting Confounding and Bias in Observational Studies*, Epidemiology 21(3) | 10.1097/ede.0b013e3181d61eeb | abstract | Negative-control outcomes to detect confounding and bias: the logic of the honest-error class |
 | Priem, Piwowar & Orr (2022), *OpenAlex*, arXiv | 10.48550/arXiv.2205.01833 (DataCite) | abstract | OpenAlex and its disambiguated authors |
 | OpenAlex Help Center, *Disambiguation – Authors* | https://help.openalex.org/data/authors/disambiguation/ (no DOI) | full page (2026-11-26) | Matching by ORCID, then vectors, then name rules; "precision 97.1% (±0.5) and recall 91.6% (±0.8)" (estimate of 22 Nov 2026, judged by a language model); "about 3 in 100 works on a researcher's main profile belong to someone else" |
-| Pendlebury (2025), *The continuing evolution of the Highly Cited Researchers list*, Clarivate blog, 30 April 2025 | https://clarivate.com/academia-government/blog/the-continuing-evolution-of-the-highly-cited-researchers-list-to-promote-fairness-accuracy-and-research-integrity/ (no DOI) | full page (2026-11-26) | Exclusions "~300 researchers or 4.5% of candidates … in 2021. By 2024 … ~2,000 (23%)"; screening for excessive self-citation, "group citation rings: researchers who repeatedly cite one another", hyper-authorship |
+| Pendlebury (2025), *The continuing evolution of the Highly Cited Researchers list*, Clarivate blog, 30 April 2025 | https://clarivate.com/academia-government/blog/the-continuing-evolution-of-the-highly-cited-researchers-list-to-promote-fairness-accuracy-and-research-integrity/ (no DOI) | full page (2026-11-26); byline and date re-checked 2026-12-09: "April 30, 2025" above the title, author box "David Pendlebury, Head of Research Analysis at the Institute for Scientific Information" (`clarivate_hcr_check_20261209.txt`) | Exclusions "~300 researchers or 4.5% of candidates … in 2021. By 2024 … ~2,000 (23%)"; screening for excessive self-citation, "group citation rings: researchers who repeatedly cite one another", hyper-authorship |
 | Mohammad (2026), Zenodo | 10.5281/zenodo.24526566 (concept) / .24526567 (version 1.3.0, issued 2026-11-25; DataCite) | record description | Includes code for "cross-sectional and prospective logistic models": the abstract's novelty claim was narrowed to ring-type signals |
 | OpenCitations ingestion code (no DOI): `oc_meta` `config/crossref_config.yaml` ("ORCID-DOI index directory"), `oc_ds_converter` `ra_processor.py` (`orcid_finder`) | github.com/opencitations/oc_meta, github.com/opencitations/oc_ds_converter (read 2026-11-26 via the GitHub API) | code | When a Crossref record lacks ORCIDs, Meta's ingestion looks the DOI up in an ORCID-DOI index and attaches iDs by name match: explains why Meta's older records carry more ORCIDs than Crossref (P10) |
 
@@ -221,3 +221,26 @@ Stevenson (2025) article 9 (Crossref); Robins et al. (1986) pages 311–323 (Sem
   research process is described in Methods (tool, version, developer); explanatory images made with AI tools are
   disclosed in their captions. The paper now uses this heading, names the developers in Methods §3.8, and notes in the
   two diagram captions that they were drawn by scripts written with the assistant.
+
+## JASIST version (2026-12-07, v0.30): information-science literature and one reference fix
+Prompted by a pre-submission review: JASIST's Editor-in-Chief asks authors to show how a manuscript builds on work the
+journal has published, warns against "citational sprinkling", and returns manuscripts without a connection to
+information-science scholarship (Sawyer, JASIST Editorial Note, 3 September 2024, Information Matters,
+https://informationmatters.org/2024/09/jasist-editorial-note-3-september-2024/, read 2026-12-07). Three JASIST papers
+were suggested by the reviewer; each was checked against its abstract (OpenAlex record of the DOI) before use, and
+each supports a specific sentence, not a list.
+
+| Reference | DOI | Checked | Supports |
+|---|---|---|---|
+| Strotmann & Zhao (2012), *Author name disambiguation: What difference does it make in author-based citation analysis?*, JASIST 63(9) | 10.1002/asi.22695 | abstract | Surname plus first initial gives "extremely distorted rankings and substantially distorted mappings of authors" under first- or all-author counting (stem cell research, 2004-2009); ambiguous Romanized Chinese and Korean names are the main cause |
+| Kim & Diesner (2016), *Distortive effects of initial-based name disambiguation on measurements of large-scale coauthorship networks*, JASIST 67(6) | 10.1002/asi.23489 | abstract | Initial-based disambiguation "inflates average productivity, density, average coauthor number per author, and largest component size"; "more than half of top 10 productive or collaborative authors drop off the lists"; Asian names account for most errors |
+| Mongeon & Larivière (2016), *Costly collaborations: The impact of scientific fraud on co-authors' careers*, JASIST 67(3) | 10.1002/asi.23421 | abstract | 1,123 co-authors of 293 retracted biomedical articles (Web of Science): co-authors "do suffer consequences"; fraud costs more than error; felt most by first authors, then last authors |
+
+Year: the DOI BibTeX of Kim & Diesner and of Mongeon & Larivière gives the online-first year (2015); the reference
+uses the issue year 2016 (Crossref published-print), as APA does for articles assigned to an issue.
+
+Abalkina et al. (2026): the note "Preprint read: arXiv:2604.22458" is dropped. The citing sentence ("Paper-mill papers
+identified in conference proceedings also show citation manipulation, alongside collaboration anomalies") was checked
+against the published article's structured abstract (PubMed 42817902, retrieved 2026-12-07): "The identified papers
+demonstrate collaboration anomalies, high diversity of affiliations per paper, citation manipulation, a predominance
+of six-author papers, and content irregularities."

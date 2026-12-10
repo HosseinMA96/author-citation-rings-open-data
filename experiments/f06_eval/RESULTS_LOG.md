@@ -57,4 +57,18 @@ pre-specified, so these are reported as such, without emphasis.
 "First contact with post-T0 labels" (top of this log) is inaccurate: run `f03_authors_20261126_01` had already counted
 labels per author before the specification was written (for example 806 authors with at least five biomedical
 publications and a later referencing or peer-review retraction), as the paper's Methods §3.1 discloses. This run is the
-first to link scores to outcome labels. The paper and the timeline figure (`f18_design_20261126_02`) say so.
+first to link scores to outcome labels. The paper and the timeline figure (`f18_design_20261126_02`; since 2026-12-09 `f18_design_20261209_01`) say so.
+
+## f06_eval_20261128_01 (75.5 s): submission reproduction check
+The assistant re-ran the unchanged original script (SHA-256
+`cd8a4a31da350cb81f357c3762b66bed2bf14ba36e86308195253f945e73f0f7`) on F's VM with the original frozen scores and
+1,000 resamples. Specification and score hashes passed. All 13 `results` groups equal the original run exactly;
+`A4_dose_s1.csv` and `A5_screening.csv` are byte-identical. Table 1's counts, informative strata/positives, odds ratios,
+intervals and lifts were checked against this run; its journal-clustered intervals against the existing f09 P4 record.
+Only aggregate records were fetched, their checksums passed, and F's VM was deallocated.
+This historical script retains the first-coded class 3; corrected class-3 results remain those from f14/f19/f20.
+Separately, the author confirmed an independent evaluation rerun outside the assistant, plus the previously reported
+manual checks. No full-pipeline or sampled author-link validation is newly claimed.
+Note (2026-12-09): no record of the author's own re-run of the evaluation was kept (the author, 2026-12-08), so
+none is in this repository. The article states that re-run as the author's statement; the recorded
+reproduction is `f06_eval_20261128_01` above, executed by the assistant.

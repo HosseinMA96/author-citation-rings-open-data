@@ -19,6 +19,19 @@ class; all other panels and figures unchanged. `_04` superseded.
 Post hoc squares of Fig 1 (left) from the citation-volume strata with random decile ties (`f13_posthoc3_20261126_02`,
 P12c), the main adjusted values since round 5; everything else as `_05`.
 
-## f08_fig_20261126_07: cited
+## f08_fig_20261126_07: superseded by f08_fig_20261128_01
 As `_06`, but in Fig. 5 (screening) the rank average of S1 and journal risk is drawn as a hybrid (purple diamond), not
 as a citation signal: at k = 1,000 its lift (5.58) exceeds that of journal risk alone (5.25). Values unchanged.
+
+## f08_fig_20261128_01: cited
+Layout-only submission corrections from the same f03, f06, f07, f14 and f13 records. Screening labels now name S2
+(all-work reciprocity), S4 (citing-author concentration) and S6 (co-author citation); S3 at the top 1,000 is labelled
+"0 events", verified against the recorded zero precision. The taller layout separates rows. PNG inspected; only
+`fig2_screening.pdf` copied to `paper/figures/`. Forest and coverage figures remain numerically unchanged.
+Run completed using the existing conda `agents` environment; system Python lacks Matplotlib. No data analysis rerun.
+
+## f08_fig_20261128_02: current screening figure
+Legend-only change: blue rankings are labelled "author-level signals", not "citation signals", because S8 counts
+publications. Uses the same five upstream records as `_01`; scientific inputs and estimates are unchanged.
+Only `fig2_screening.pdf` is copied into the manuscript figures; forest and coverage remain from their prior runs.
+Run completed in 1.9 seconds; stdout and checksums retained.

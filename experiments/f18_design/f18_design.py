@@ -21,11 +21,18 @@ def rec(exp, r):
         p = E / exp / "runs" / REDACTED[r] / "record.json"
     return json.loads(p.read_text())
 r3, r6 = rec("f03_authors", F03)["results"], rec("f06_eval", F06)["results"]
-# post hoc runs on the VM, in order (cited runs)
+# post hoc runs on the VM, in order (cited runs); f19-f21 were added in run f18_design_20261209_01 (the earlier runs of
+# this script ended the list at f17, so they labelled f17 as the last post hoc run)
 POSTHOC = [("f07_posthoc", "f07_posthoc_20261126_01"), ("f09_posthoc2", "f09_posthoc2_20261126_02"),
            ("f10_names", "f10_names_20261126_01"), ("f11_coverage", "f11_cov_20261126_01"), ("f13_posthoc3", "f13_posthoc3_20261126_02"),
            ("f14_class3", "f14_class3_20261126_01"), ("f15_pubclusters", "f15_pubclusters_20261126_01"),
-           ("f16_randties", "f16_randties_20261126_01"), ("f17_attribution", "f17_attribution_20261126_01")]
+           ("f16_randties", "f16_randties_20261126_01"), ("f17_attribution", "f17_attribution_20261126_01"),
+           ("f19_informative", "f19_informative_20261126_01"), ("f20_posctrl", "f20_posctrl_20261127_01"),
+           ("f21_screenpair", "f21_screenpair_20261128_02")]
+# the last drawn event must be the latest post hoc run on record (guard against a list that stops early again)
+LATEST = max(json.loads(p.read_text())["started_utc"] for p in (F_ROOT / "experiments").glob("f*/runs/*/run.json")
+             if json.loads(p.read_text()).get("host", "").startswith("vm-")
+             and p.parent.parent.parent.name not in ("f03_authors", "f04_spec", "f05_scores", "f06_eval"))
 SPEC_FROZEN = "2026-11-26T18:43:04Z"      # true UTC, experiments/f04_spec/RESULTS_LOG.md
 REPO_CREATED = "2026-11-26T21:24:18Z"     # first push to the public repository, GitHub server time (repos/.../activity API)
 run = Run(sys.argv[1], __file__, {"f03": F03, "f05": F05, "f06": F06, "posthoc_runs": [p[1] for p in POSTHOC],
@@ -40,21 +47,21 @@ c = r6["counts"]; g5 = r3["orcid_by_min_bio_papers"]["5"]
 steps = [(f"{n(g5)} ORCID iDs with at least five\nbiomedical publications in 2014–2023", None),
          (f"{n(c['pre_eligible'])} with a publication in 2019–2023", f"{n(g5 - c['pre_eligible'])} with no publication\nin 2019–2023"),
          (f"{n(c['eligible'])} eligible: at least 20 citing works\nthat are neither their own nor a co-author's",
-          f"{n(c['pre_eligible'] - c['eligible'])} with fewer than 20"),
+          f"{n(c['pre_eligible'] - c['eligible'])} with fewer than 20\nnon-self, non-co-author\nciting works in 2014–2023"),
          (f"{n(c['primary'])} in the primary population", f"{n(c['eligible_prior_T0'])} with a retraction\nby 31 January 2024"),
          (f"{n(c['primary_positives'])} with a later retraction\n(February 2024 to October 2026; {100 * c['primary_positives'] / c['primary']:.3f}%)", None)]
-fig, ax = plt.subplots(figsize=(6.4, 4.2)); ax.set_xlim(0, 10); ax.set_ylim(0, len(steps) * 1.3); ax.axis("off")
+fig, ax = plt.subplots(figsize=(7.2, 4.8)); ax.set_xlim(0, 11); ax.set_ylim(0, len(steps) * 1.3); ax.axis("off")
 for i, (txt, side) in enumerate(steps):
     y = (len(steps) - 1 - i) * 1.3 + 0.15
     last = i == len(steps) - 1
     ax.add_patch(FancyBboxPatch((0.3, y), 5.6, 0.85, boxstyle="round,pad=0.02,rounding_size=0.08",
                                 fc="#fdf0e8" if last else "#eef4fb", ec=ORANGE if last else BLUE, lw=1))
-    ax.text(3.1, y + 0.425, txt, ha="center", va="center", fontsize=8)
+    ax.text(3.1, y + 0.425, txt, ha="center", va="center", fontsize=10)
     if i > 0:
         ax.annotate("", xy=(3.1, y + 0.88), xytext=(3.1, y + 1.28), arrowprops=dict(arrowstyle="->", color=DARK, lw=1))
     if side:
         ax.annotate("", xy=(6.3, y + 1.08), xytext=(3.1, y + 1.08), arrowprops=dict(arrowstyle="->", color=GREY, lw=0.8))
-        ax.text(6.4, y + 1.08, "excluded: " + side, ha="left", va="center", fontsize=7.5, color=GREY)
+        ax.text(6.4, y + 1.08, "excluded: " + side, ha="left", va="center", fontsize=9, color=GREY)
 fig.tight_layout(); fig.savefig(run.dir / "fig_flow.pdf"); fig.savefig(run.dir / "fig_flow.png", dpi=200); plt.close(fig)
 
 # --- Fig B: timeline ------------------------------------------------------------------------------------------------------
@@ -71,6 +78,7 @@ for d_, lab, ha in [(datetime(2024, 1, 31), "graph snapshot, $T_0$ = 31 Jan 2024
     a1.axvline(d_, color=DARK, lw=0.8, ls="--"); a1.text(d_, 2.95, lab, ha=ha, va="top", fontsize=7)
 a1.set_title("Data", fontsize=8.5, loc="left")
 ph = sorted(p(rec(e, r)["started_utc"]) for e, r in POSTHOC)
+assert ph[-1] == p(LATEST), f"last post hoc run drawn {ph[-1]} but the latest VM post hoc record starts {LATEST}"
 ev = [(p(SPEC_FROZEN), "specification\nfrozen, hash\nrecorded", DARK),
       (p(rec("f05_scores", F05)["started_utc"]), "score run", DARK),
       (p(rec("f06_eval", F06)["started_utc"]), "evaluation run:\nfirst to link scores\nto outcome labels", ORANGE),
@@ -88,5 +96,6 @@ a2.set_title("Analysis steps in order (not to scale; times UTC from the run reco
 fig.tight_layout(); fig.savefig(run.dir / "fig_timeline.pdf"); fig.savefig(run.dir / "fig_timeline.png", dpi=200); plt.close(fig)
 run.log("flow", [s[0].replace("\n", " ") for s in steps])
 run.log("timeline", {"spec": SPEC_FROZEN, "score": rec("f05_scores", F05)["started_utc"], "eval": rec("f06_eval", F06)["started_utc"],
-                     "posthoc": {r: rec(e, r)["started_utc"] for e, r in POSTHOC}, "repo": REPO_CREATED})
+                     "posthoc": {r: rec(e, r)["started_utc"] for e, r in POSTHOC}, "repo": REPO_CREATED,
+                     "latest_vm_posthoc_record": LATEST})
 run.finish()
