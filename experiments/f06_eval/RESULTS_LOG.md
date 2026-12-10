@@ -70,5 +70,6 @@ This historical script retains the first-coded class 3; corrected class-3 result
 Separately, the author confirmed an independent evaluation rerun outside the assistant, plus the previously reported
 manual checks. No full-pipeline or sampled author-link validation is newly claimed.
 Note (2026-12-09): no record of the author's own re-run of the evaluation was kept (the author, 2026-12-08), so
-none is in this repository. The article states that re-run as the author's statement; the recorded
-reproduction is `f06_eval_20261128_01` above, executed by the assistant.
+none is in this repository. The article states that re-run as the author's statement, which he repeated on
+2026-12-09 (`REPRODUCE.md`, section 5); the recorded reproduction is `f06_eval_20261128_01` above, executed by the
+assistant.
