@@ -17,6 +17,9 @@ specification and the post hoc plan with their hashes, every run record with che
 paper to the run that produced it. The LaTeX source of the paper is added when the preprint is posted. **No author
 names, ORCID iDs or per-author scores are included**, by design.
 
+**Archived version:** version 1.0 (tag `v1.0`, commit `1de7c27`) is archived at Zenodo,
+[doi:10.5281/zenodo.25030603](https://doi.org/10.5281/zenodo.25030603), published 10 December 2026.
+
 ## In one paragraph
 
 Author-level citation signals (citation exchange between authors, concentration of citing authors, self- and co-author

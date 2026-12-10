@@ -7,7 +7,9 @@ authors:
     given-names: "Hossein"
 license: MIT
 repository-code: "https://github.com/HosseinMA96/author-citation-rings-open-data"
-date-released: "2026-11-26"
+version: "1.0"
+doi: "10.5281/zenodo.25030603"
+date-released: "2026-12-10"
 keywords:
   - citation manipulation
   - citation cartels
